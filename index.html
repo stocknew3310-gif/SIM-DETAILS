@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHADOW FORGE | Info At One Click</title>
+
+  <!-- Google Fonts: Heavy Display + Clean Body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    /* ===== RESET & CORE ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Space Grotesk', sans-serif;
+      background: #0a0618;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 16px 24px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* ===== HEAVY GRADIENT BACKDROP (PURPLE / PINK / CYAN) ===== */
+    .heavy-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background: radial-gradient(circle at 15% 20%, #3b0764, #0f071b 75%);
+    }
+
+    .heavy-bg::before {
+      content: "";
+      position: absolute;
+      inset: -30%;
+      background:
+        radial-gradient(circle at 80% 15%, #db2777, transparent 40%),
+        radial-gradient(circle at 25% 85%, #7c3aed, transparent 50%),
+        radial-gradient(circle at 65% 50%, #0891b2, transparent 45%),
+        radial-gradient(circle at 40% 30%, #f59e0b22, transparent 30%);
+      filter: blur(130px);
+      opacity: 0.7;
+      animation: heavyFlow 24s ease-in-out infinite alternate;
+    }
+
+    @keyframes heavyFlow {
+      0% { transform: scale(1) rotate(0deg); opacity: 0.6; }
+      50% { transform: scale(1.3) rotate(3deg); opacity: 0.85; }
+      100% { transform: scale(1.15) rotate(-2deg); opacity: 0.7; }
+    }
+
+    /* ===== NOISE + GRID OVERLAY ===== */
+    .texture-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mix-blend-mode: overlay;
+    }
+
+    /* ===== MAIN WRAPPER ===== */
+    .shell {
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* ===== HEADER ===== */
+    .brand-area {
+      text-align: center;
+      margin-bottom: 30px;
+      animation: dropIn 0.9s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(236, 72, 153, 0.4);
+      border-radius: 100px;
+      padding: 8px 28px;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #f9a8d4;
+      margin-bottom: 18px;
+      box-shadow: 0 0 40px rgba(236, 72, 153, 0.2);
+    }
+
+    .live-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #f472b6;
+      box-shadow: 0 0 16px #ec4899, 0 0 32px #db2777;
+      animation: heartbeat 1.6s infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.6; }
+    }
+
+    .brand-heading {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: clamp(2.6rem, 9vw, 4rem);
+      font-weight: 700;
+      letter-spacing: 3px;
+      background: linear-gradient(135deg, #fff1f9 0%, #f9a8d4 40%, #c084fc 70%, #67e8f9 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 50px rgba(219, 39, 119, 0.4);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+
+    .brand-sub {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: 4px;
+      color: #c4b5fd;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+
+    /* ===== GLASS CARD ===== */
+    .forge-card {
+      background: rgba(20, 12, 40, 0.6);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border-radius: 44px;
+      padding: 34px 28px 30px;
+      border: 2px solid transparent;
+      background-clip: padding-box;
+      position: relative;
+      box-shadow: 0 45px 80px -25px rgba(0, 0, 0, 0.85), inset 0 1px 2px rgba(255, 255, 255, 0.08);
+      transition: transform 0.3s, box-shadow 0.4s;
+      animation: dropIn 1s cubic-bezier(0.2, 0.9, 0.3, 1) 0.1s both;
+    }
+
+    .forge-card::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: 44px;
+      background: linear-gradient(135deg, #ec4899, #8b5cf6, #06b6d4, #ec4899);
+      z-index: -1;
+      opacity: 0.5;
+      filter: blur(2px);
+      transition: opacity 0.4s;
+    }
+
+    .forge-card:hover::before {
+      opacity: 0.9;
+    }
+
+    .forge-card:hover {
+      box-shadow: 0 55px 100px -30px rgba(236, 72, 153, 0.45);
+    }
+
+    /* ===== INPUT ===== */
+    .input-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #e9d5ff;
+      margin-bottom: 14px;
+    }
+
+    .input-label i {
+      font-size: 1.15rem;
+      color: #f472b6;
+      filter: drop-shadow(0 0 10px #f472b6);
+    }
+
+    .input-shell {
+      display: flex;
+      align-items: center;
+      background: rgba(10, 6, 22, 0.75);
+      border: 2px solid rgba(192, 132, 252, 0.25);
+      border-radius: 60px;
+      padding: 6px 6px 6px 22px;
+      transition: border 0.3s, box-shadow 0.3s;
+    }
+
+    .input-shell:focus-within {
+      border-color: #ec4899;
+      box-shadow: 0 0 35px rgba(236, 72, 153, 0.5);
+    }
+
+    .input-shell .fa-magnifying-glass {
+      color: #c084fc;
+      font-size: 1.25rem;
+      margin-right: 16px;
+    }
+
+    #queryInput {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #ffffff;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      padding: 14px 0;
+    }
+
+    #queryInput::placeholder {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 400;
+      font-size: 0.98rem;
+      color: #8b7ca8;
+      letter-spacing: 0.5px;
+    }
+
+    .clear-trigger {
+      background: rgba(255, 255, 255, 0.05);
+      border: none;
+      color: #b9a8d4;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-right: 6px;
+    }
+
+    .clear-trigger:hover {
+      background: rgba(244, 63, 94, 0.25);
+      color: #fda4af;
+    }
+
+    /* ===== SEARCH BUTTON ===== */
+    .forge-btn {
+      width: 100%;
+      margin-top: 24px;
+      padding: 22px 26px;
+      border: none;
+      border-radius: 60px;
+      background: linear-gradient(145deg, #db2777 0%, #7c3aed 50%, #0891b2 100%);
+      background-size: 200% 200%;
+      color: #ffffff;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      cursor: pointer;
+      box-shadow: 0 20px 45px -12px rgba(219, 39, 119, 0.65), 0 0 0 2px rgba(255, 255, 255, 0.1) inset;
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1);
+    }
+
+    .forge-btn i {
+      font-size: 1.4rem;
+      filter: drop-shadow(0 0 12px white);
+    }
+
+    .forge-btn:hover {
+      background-position: 100% 0;
+      transform: translateY(-4px);
+      box-shadow: 0 30px 60px -12px #ec4899, 0 0 0 3px rgba(255, 255, 255, 0.2) inset;
+    }
+
+    .forge-btn:active {
+      transform: scale(0.97);
+    }
+
+    .forge-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    /* ===== LOADER ===== */
+    .forge-loader {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      padding: 34px 0 12px;
+    }
+
+    .neon-ring {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      border: 4px solid rgba(236, 72, 153, 0.15);
+      border-top: 4px solid #f472b6;
+      border-right: 4px solid #8b5cf6;
+      animation: rotate 0.9s linear infinite;
+      box-shadow: 0 0 45px rgba(236, 72, 153, 0.55);
+      margin-bottom: 18px;
+    }
+
+    .loader-caption {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #d8b4fe;
+      animation: blink 1.3s ease-in-out infinite;
+    }
+
+    @keyframes rotate { to { transform: rotate(360deg); } }
+    @keyframes blink {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+
+    /* ===== RESULT PANEL ===== */
+    .result-panel {
+      display: none;
+      margin-top: 28px;
+      animation: popIn 0.5s cubic-bezier(0.2, 0.9, 0.4, 1);
+    }
+
+    .result-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(192, 132, 252, 0.25);
+    }
+
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 20px;
+      border-radius: 100px;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid #34d399;
+      color: #6ee7b7;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+    }
+
+    .copy-master {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(192, 132, 252, 0.4);
+      color: #f0edff;
+      padding: 9px 18px;
+      border-radius: 30px;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    .copy-master:hover {
+      background: #ec489933;
+      border-color: #f472b6;
+      color: white;
+    }
+
+    /* ===== INFO STACK ===== */
+    .info-stack {
+      display: grid;
+      gap: 13px;
+    }
+
+    .info-block {
+      background: rgba(25, 15, 48, 0.7);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(192, 132, 252, 0.2);
+      border-radius: 26px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.25s;
+    }
+
+    .info-block:hover {
+      border-color: #ec4899;
+      background: rgba(40, 20, 70, 0.9);
+      transform: translateX(6px);
+      box-shadow: 0 12px 30px -6px #a855f7;
+    }
+
+    .info-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .info-emoji {
+      width: 50px;
+      height: 50px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #ec489922, #8b5cf622);
+      border: 1px solid #ec489966;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      color: #f472b6;
+      flex-shrink: 0;
+    }
+
+    .info-texts {
+      min-width: 0;
+    }
+
+    .info-label {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #c4b5fd;
+      margin-bottom: 5px;
+    }
+
+    .info-value {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: #ffffff;
+      word-break: break-word;
+      letter-spacing: 0.4px;
+    }
+
+    .info-copy-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(192, 132, 252, 0.25);
+      color: #c084fc;
+      width: 42px;
+      height: 42px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      cursor: pointer;
+      transition: 0.2s;
+      flex-shrink: 0;
+    }
+
+    .info-copy-btn:hover {
+      background: #ec4899;
+      color: #0a0618;
+      border-color: #ec4899;
+    }
+
+    /* ===== ERROR CARD ===== */
+    .error-panel {
+      display: none;
+      margin-top: 28px;
+      background: rgba(80, 20, 70, 0.45);
+      backdrop-filter: blur(20px);
+      border: 2px solid #f43f5e88;
+      border-radius: 34px;
+      padding: 30px 24px;
+      text-align: center;
+      animation: popIn 0.5s;
+    }
+
+    .error-icon {
+      width: 74px;
+      height: 74px;
+      margin: 0 auto 20px;
+      background: #f43f5e22;
+      border: 2px solid #f43f5e;
+      border-radius: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.1rem;
+      color: #fb7185;
+      box-shadow: 0 0 40px #f43f5e66;
+    }
+
+    .error-heading {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .error-msg {
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: #e2d9f5;
+      margin-bottom: 26px;
+      max-width: 420px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .whatsapp-cta {
+      width: 100%;
+      padding: 20px 26px;
+      border: none;
+      border-radius: 40px;
+      background: linear-gradient(145deg, #25d366, #0f7b4b);
+      color: #ffffff;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      cursor: pointer;
+      box-shadow: 0 18px 35px -10px #25d366;
+      transition: 0.3s;
+    }
+
+    .whatsapp-cta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 28px 45px -10px #25d366;
+    }
+
+    /* ===== TOAST ===== */
+    .toast-popup {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.8);
+      background: #1e1136ee;
+      backdrop-filter: blur(20px);
+      border: 2px solid #ec4899;
+      border-radius: 32px;
+      padding: 20px 36px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      color: white;
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+      font-size: 1.02rem;
+      letter-spacing: 1.2px;
+      box-shadow: 0 35px 80px #000000cc, 0 0 45px #ec489988;
+      z-index: 9999;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1);
+    }
+
+    .toast-popup.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* ===== FOOTER ===== */
+    .forge-footer {
+      width: 100%;
+      max-width: 640px;
+      margin: 32px auto 12px;
+      animation: dropIn 1s 0.2s both;
+    }
+
+    .footer-glass {
+      background: rgba(20, 12, 40, 0.6);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(192, 132, 252, 0.25);
+      border-radius: 38px;
+      padding: 24px 26px;
+      text-align: center;
+      box-shadow: 0 35px 70px -20px #00000099;
+    }
+
+    .footer-brand-name {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: #ffffff;
+      text-shadow: 0 0 20px #ec4899;
+      margin-bottom: 6px;
+    }
+
+    .footer-tagline {
+      font-size: 0.88rem;
+      color: #b9a8d4;
+      letter-spacing: 1.5px;
+      margin-bottom: 22px;
+    }
+
+    .social-solo {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .wa-channel-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 36px;
+      border-radius: 60px;
+      background: #25d36618;
+      border: 2px solid #25d366;
+      color: #4ade80;
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .wa-channel-btn i {
+      font-size: 1.5rem;
+      color: #25d366;
+    }
+
+    .wa-channel-btn:hover {
+      background: #25d36633;
+      transform: scale(1.05);
+      box-shadow: 0 0 40px #25d36688;
+      color: #ffffff;
+    }
+
+    .copyright-line {
+      font-size: 0.82rem;
+      color: #8b7ca8;
+      letter-spacing: 0.6px;
+      border-top: 1px solid rgba(192, 132, 252, 0.2);
+      padding-top: 18px;
+      font-weight: 500;
+    }
+
+    .copyright-line span {
+      font-family: 'Chakra Petch', sans-serif;
+      font-weight: 700;
+      color: #f472b6;
+      letter-spacing: 1.4px;
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes dropIn {
+      from { opacity: 0; transform: translateY(50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.93); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 500px) {
+      .forge-card { padding: 26px 18px; border-radius: 34px; }
+      .brand-heading { font-size: 2.3rem; }
+      .info-left { gap: 12px; }
+      .info-emoji { width: 44px; height: 44px; font-size: 1.2rem; }
+      .info-value { font-size: 0.98rem; }
+      .wa-channel-btn { padding: 14px 24px; font-size: 0.92rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEAVY GRADIENT BACKDROP -->
+  <div class="heavy-bg"></div>
+  <div class="texture-overlay"></div>
+
+  <!-- TOAST -->
+  <div id="toastBox" class="toast-popup">
+    <i class="fa-solid fa-circle-check" style="color: #f472b6;"></i>
+    <span id="toastText">Copied!</span>
+  </div>
+
+  <div class="shell">
+    <!-- HEADER -->
+    <header class="brand-area">
+      <div class="brand-pill">
+        <span class="live-dot"></span>
+        <span>SHADOW FORGE • LIVE</span>
+      </div>
+      <h1 class="brand-heading">SHADOW FORGE</h1>
+      <p class="brand-sub">All Info • One Click</p>
+    </header>
+
+    <!-- MAIN CARD -->
+    <section class="forge-card">
+      <label for="queryInput" class="input-label">
+        <i class="fa-solid fa-sim-card"></i>
+        Number / CNIC
+      </label>
+
+      <div class="input-shell">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="queryInput" placeholder="Enter mobile or CNIC" autocomplete="off" inputmode="numeric" />
+        <button type="button" id="clearBtn" class="clear-trigger" title="Clear">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <button type="button" id="searchBtn" class="forge-btn">
+        <i class="fa-solid fa-bolt"></i>
+        <span>SEARCH RECORD</span>
+      </button>
+
+      <!-- LOADER -->
+      <div id="loaderBox" class="forge-loader">
+        <div class="neon-ring"></div>
+        <div class="loader-caption">SCANNING DATABASE...</div>
+      </div>
+
+      <!-- RESULT PANEL -->
+      <div id="resultSection" class="result-panel">
+        <div class="result-top">
+          <span class="status-chip">
+            <i class="fa-solid fa-shield-halved"></i> RECORD FOUND
+          </span>
+          <button type="button" id="copyAllBtn" class="copy-master">
+            <i class="fa-regular fa-copy"></i> Copy All
+          </button>
+        </div>
+        <div class="info-stack" id="infoGrid"></div>
+      </div>
+
+      <!-- ERROR / NEW NUMBER PANEL -->
+      <div id="errorCard" class="error-panel">
+        <div class="error-icon">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        <h2 class="error-heading">THIS NUMBER IS NEW</h2>
+        <p class="error-msg">
+          Record Available Nahi Ha. Agar Aapko Zaroorat Hai To Low Price Mein Data Le Sakte Hain. Neeche Button Par Click Karein.
+        </p>
+        <button type="button" id="getDataBtn" class="whatsapp-cta">
+          <i class="fa-brands fa-whatsapp"></i>
+          <span>GET DATA NOW</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="forge-footer">
+      <div class="footer-glass">
+        <div class="footer-brand-name">SHADOW FORGE</div>
+        <div class="footer-tagline">Get The All Info In One Click</div>
+
+        <div class="social-solo">
+          <a href="https://whatsapp.com/channel/0029VbEBwikG8l5ObgxcgP42" target="_blank" rel="noopener noreferrer" class="wa-channel-btn">
+            <i class="fa-brands fa-whatsapp"></i>
+            <span>WHATSAPP CHANNEL</span>
+          </a>
+        </div>
+
+        <div class="copyright-line">
+          &copy; 2015 <span>Ahsan × Nova</span> &bull; Developer &bull; All Rights Reserved
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function() {
+      const queryInput = document.getElementById("queryInput");
+      const clearBtn = document.getElementById("clearBtn");
+      const searchBtn = document.getElementById("searchBtn");
+      const loaderBox = document.getElementById("loaderBox");
+      const resultSection = document.getElementById("resultSection");
+      const infoGrid = document.getElementById("infoGrid");
+      const errorCard = document.getElementById("errorCard");
+      const getDataBtn = document.getElementById("getDataBtn");
+      const copyAllBtn = document.getElementById("copyAllBtn");
+      const toastBox = document.getElementById("toastBox");
+      const toastText = document.getElementById("toastText");
+
+      let lastSearchedQuery = "";
+      let currentRecord = null;
+      let toastTimer = null;
+
+      // ===== TOAST =====
+      function showToast(message) {
+        toastText.textContent = message;
+        toastBox.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastBox.classList.remove("show");
+        }, 2200);
+      }
+
+      // ===== COPY =====
+      function copyText(text, label = "Copied!") {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast(label);
+          }).catch(() => fallbackCopy(text, label));
+        } else {
+          fallbackCopy(text, label);
+        }
+      }
+
+      function fallbackCopy(text, label) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          showToast(label);
+        } catch (e) {
+          showToast("Copy failed");
+        }
+        document.body.removeChild(ta);
+      }
+
+      // ===== INPUT EVENTS =====
+      queryInput.addEventListener("input", () => {
+        clearBtn.style.display = queryInput.value.trim() ? "flex" : "none";
+      });
+
+      clearBtn.addEventListener("click", () => {
+        queryInput.value = "";
+        clearBtn.style.display = "none";
+        resultSection.style.display = "none";
+        errorCard.style.display = "none";
+        queryInput.focus();
+      });
+
+      queryInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") searchData();
+      });
+
+      searchBtn.addEventListener("click", searchData);
+
+      // ===== MAIN SEARCH =====
+      async function searchData() {
+        const rawQuery = queryInput.value.trim();
+        if (!rawQuery) {
+          showToast("Please enter a number or CNIC!");
+          queryInput.focus();
+          return;
+        }
+
+        lastSearchedQuery = rawQuery;
+        currentRecord = null;
+
+        resultSection.style.display = "none";
+        errorCard.style.display = "none";
+        loaderBox.style.display = "flex";
+        searchBtn.disabled = true;
+
+        try {
+          const apiUrl = `https://ftgm-simdb.vercel.app/api?query=${encodeURIComponent(rawQuery)}`;
+          const response = await fetch(apiUrl);
+          if (!response.ok) throw new Error("Network error");
+
+          const json = await response.json();
+          const record = json && json.data ? json.data : json;
+
+          const hasValidData =
+            json &&
+            json.success !== false &&
+            record &&
+            (record.number || record.name || record.cnic);
+
+          if (!hasValidData) throw new Error("NEW_NUMBER");
+
+          currentRecord = {
+            number: record.number || rawQuery,
+            name: record.name || "N/A",
+            cnic: record.cnic || "N/A",
+            address: record.address || "N/A",
+            network: record.network || "N/A"
+          };
+
+          renderResult(currentRecord);
+        } catch (err) {
+          errorCard.style.display = "block";
+        } finally {
+          loaderBox.style.display = "none";
+          searchBtn.disabled = false;
+        }
+      }
+
+      // ===== RENDER INFO CARDS =====
+      function renderResult(data) {
+        const fields = [
+          { key: "Mobile Number", value: data.number, icon: "fa-phone" },
+          { key: "Full Name", value: data.name, icon: "fa-user" },
+          { key: "CNIC Number", value: data.cnic, icon: "fa-id-card" },
+          { key: "Network", value: data.network, icon: "fa-tower-cell" },
+          { key: "Address", value: data.address, icon: "fa-location-dot" }
+        ];
+
+        infoGrid.innerHTML = "";
+
+        fields.forEach((item) => {
+          const block = document.createElement("div");
+          block.className = "info-block";
+          block.innerHTML = `
+            <div class="info-left">
+              <div class="info-emoji">
+                <i class="fa-solid ${item.icon}"></i>
+              </div>
+              <div class="info-texts">
+                <div class="info-label">${item.key}</div>
+                <div class="info-value">${escapeHtml(item.value)}</div>
+              </div>
+            </div>
+            <button type="button" class="info-copy-btn" title="Copy ${item.key}">
+              <i class="fa-regular fa-copy"></i>
+            </button>
+          `;
+
+          block.querySelector(".info-copy-btn").addEventListener("click", () => {
+            copyText(item.value, `${item.key} Copied!`);
+          });
+
+          infoGrid.appendChild(block);
+        });
+
+        resultSection.style.display = "block";
+      }
+
+      // ===== COPY ALL =====
+      copyAllBtn.addEventListener("click", () => {
+        if (!currentRecord) return;
+        const text = [
+          `SHADOW FORGE RESULT`,
+          `Number: ${currentRecord.number}`,
+          `Name: ${currentRecord.name}`,
+          `CNIC: ${currentRecord.cnic}`,
+          `Network: ${currentRecord.network}`,
+          `Address: ${currentRecord.address}`
+        ].join("\n");
+        copyText(text, "Full Record Copied!");
+      });
+
+      // ===== WHATSAPP CTA (TELEGRAM LINK) =====
+      getDataBtn.addEventListener("click", () => {
+        const searched = lastSearchedQuery || queryInput.value.trim() || "Unknown Number";
+        const msg = `${searched} Iska Data Chahiye Price?`;
+        const tgUrl = `https://t.me/RAHULXHACKER?text=${encodeURIComponent(msg)}`;
+        window.open(tgUrl, "_blank", "noopener,noreferrer");
+      });
+
+      // ===== ESCAPE HTML =====
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#039;");
+      }
+    })();
+  </script>
+</body>
+</html>
